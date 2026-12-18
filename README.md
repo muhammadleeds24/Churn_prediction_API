@@ -1,15 +1,10 @@
 # Churn Prediction API
 
-**Status:** Week 1 complete. Packaged training pipeline with MLflow tracking.
-
-| Model | CV ROC-AUC | Test ROC-AUC |
-|---|---|---|
-| XGBoost (selected) | 0.847 | 0.845 |
-| Logistic regression | 0.846 | 0.842 |
+**Status:** Weeks 1-2 complete. FastAPI service with validated inputs, API tests and a Dockerfile.
 
 ```bash
-pip install -r requirements-dev.txt
 set PYTHONPATH=src
 python -m churn_api.train
-pytest -q
+uvicorn churn_api.app:app --reload     # http://localhost:8000/docs
+docker build -t churn-api . && docker run -p 8000:8000 churn-api
 ```
