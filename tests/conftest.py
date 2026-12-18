@@ -16,3 +16,11 @@ def trained_model():
 def raw_df():
     return pd.read_csv(RAW_DATA)
 
+
+@pytest.fixture
+def customer():
+    return {"customer_id": "TEST-1", "gender": "Female", "SeniorCitizen": "No", "Partner": "No", "Dependents": "No",
+            "tenure": 3, "PhoneService": "Yes", "MultipleLines": "No", "InternetService": "Fiber optic",
+            "OnlineSecurity": "No", "OnlineBackup": "No", "DeviceProtection": "No", "TechSupport": "No",
+            "StreamingTV": "Yes", "StreamingMovies": "No", "Contract": "Month-to-month", "PaperlessBilling": "Yes",
+            "PaymentMethod": "Electronic check", "MonthlyCharges": 85.0, "TotalCharges": 255.0}
