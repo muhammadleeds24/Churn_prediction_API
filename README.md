@@ -1,13 +1,15 @@
 # Churn Prediction API
 
-The customer churn model from Customer_churn_prediction, turned into a production-style service.
+**Status:** Week 1 complete. Packaged training pipeline with MLflow tracking.
 
-## Plan
-
-| Week | Branch | Scope |
+| Model | CV ROC-AUC | Test ROC-AUC |
 |---|---|---|
-| 1 | `week-1-packaging-tracking` | Installable package, training script, MLflow tracking, unit tests |
-| 2 | `week-2-api-docker` | FastAPI service with validation, API tests, Dockerfile |
-| 3 | `week-3-cicd-monitoring` | GitHub Actions CI, drift monitoring, deployment config |
+| XGBoost (selected) | 0.847 | 0.845 |
+| Logistic regression | 0.846 | 0.842 |
 
-Each week is developed on its own branch and merged into `main` through a pull request.
+```bash
+pip install -r requirements-dev.txt
+set PYTHONPATH=src
+python -m churn_api.train
+pytest -q
+```
